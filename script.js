@@ -39,9 +39,10 @@
   }
   if (C.cenaPrvniLekce || delka) {
     var parts = [];
-    if (C.cenaPrvniLekce) parts.push('Lekce stojí ' + kc(C.cenaPrvniLekce) + '.');
+    if (C.cenaPrvniLekce) parts.push(kc(C.cenaPrvniLekce) + ' za lekci.');
     if (C.cenaBalicku) parts.push('Balíček' + (C.pocetLekciVBalicku ? ' ' + C.pocetLekciVBalicku + ' lekcí' : '') + ' stojí ' + kc(C.cenaBalicku) + '.');
-    else parts.push('Výhodnější balíček lekcí domluvíme po telefonu.');
+    else parts.push('Když budete chtít chodit pravidelně, domluvíme výhodnější balíček.');
+    if (delka) $('[data-faq="price-q"]').textContent = 'Kolik lekce stojí a jak dlouho trvá?';
     if (delka) parts.push('Lekce trvá ' + delka + '.');
     $('[data-faq="price"]').innerHTML = esc(parts.join(' ')) + ' <a href="#domluvit-lekci">Domluvit lekci</a>';
   }
