@@ -20,20 +20,28 @@
   if (C.cenaPrvniLekce) {
     var p1 = $('[data-price="first"]'); p1.textContent = kc(C.cenaPrvniLekce); p1.classList.add('has-amount');
   }
-  $('[data-note="first"]').textContent = delka ? 'Lekce ' + delka : '';
+  $('[data-note="first"]').textContent = delka ? 'za lekci · ' + delka : (C.cenaPrvniLekce ? 'za lekci' : '');
   if (C.cenaBalicku) {
+    // Balíček je potvrzený: dvě karty, balíček doporučený.
+    $('#offer-package').hidden = false;
+    $('#offer-more').hidden = true;
+    $('#offers').classList.add('two');
+    $('#offer-title').textContent = 'Vyberte si, jak začít';
+    var single = $('#offer-single-cta'); single.classList.add('cta-ghost'); single.textContent = 'Chci jednu lekci';
     var p2 = $('[data-price="package"]'); p2.textContent = kc(C.cenaBalicku); p2.classList.add('has-amount');
     var note = [];
-    if (C.pocetLekciVBalicku) note.push(C.pocetLekciVBalicku + ' lekcí');
-    if (C.pocetLekciVBalicku) note.push(kc(Math.round(C.cenaBalicku / C.pocetLekciVBalicku)) + ' za lekci');
-    $('[data-note="package"]').textContent = note.join(' · ');
-  } else if (C.pocetLekciVBalicku) {
-    $('[data-note="package"]').textContent = C.pocetLekciVBalicku + ' lekcí';
+    if (C.pocetLekciVBalicku) {
+      note.push(C.pocetLekciVBalicku + ' lekcí · ' + kc(Math.round(C.cenaBalicku / C.pocetLekciVBalicku)) + ' za lekci');
+      var save = C.cenaPrvniLekce ? C.cenaPrvniLekce * C.pocetLekciVBalicku - C.cenaBalicku : 0;
+      if (save > 0) note.push('<b>ušetříte ' + esc(kc(save)) + '</b>');
+    }
+    $('[data-note="package"]').innerHTML = note.map(function (n) { return n.indexOf('<b>') === 0 ? n : esc(n); }).join(' · ');
   }
   if (C.cenaPrvniLekce || delka) {
     var parts = [];
-    if (C.cenaPrvniLekce) parts.push('První lekce stojí ' + kc(C.cenaPrvniLekce) + '.');
+    if (C.cenaPrvniLekce) parts.push('Lekce stojí ' + kc(C.cenaPrvniLekce) + '.');
     if (C.cenaBalicku) parts.push('Balíček' + (C.pocetLekciVBalicku ? ' ' + C.pocetLekciVBalicku + ' lekcí' : '') + ' stojí ' + kc(C.cenaBalicku) + '.');
+    else parts.push('Výhodnější balíček lekcí domluvíme po telefonu.');
     if (delka) parts.push('Lekce trvá ' + delka + '.');
     $('[data-faq="price"]').innerHTML = esc(parts.join(' ')) + ' <a href="#domluvit-lekci">Domluvit lekci</a>';
   }

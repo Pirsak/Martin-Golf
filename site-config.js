@@ -6,10 +6,12 @@
   Po doplnění stačí soubor uložit a obnovit stránku.
 */
 window.SITE_CONFIG = {
-  // Ceny v Kč (celé číslo), např. 1500
-  cenaPrvniLekce: null,
+  // Cena jedné lekce v Kč (celé číslo)
+  cenaPrvniLekce: 1500,
+  // Balíček: po vyplnění ceny se na webu sama objeví druhá karta „Balíček lekcí“
+  // s cenou za lekci a úsporou oproti jednotlivým lekcím, např. 6750 a 5
   cenaBalicku: null,
-  pocetLekciVBalicku: null,      // např. 5
+  pocetLekciVBalicku: null,
 
   // Délka jedné lekce v minutách, např. 60
   delkaLekceMinut: null,
