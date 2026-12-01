@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrh designu v3 · Martin Konečný · golfové lekce</title>
+<style>
+@font-face { font-family: "Cond"; font-weight: 800; src: url(../assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Cond"; font-weight: 800; src: url(../assets/fonts/barlow-condensed-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02FF; }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url(../assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02FF; }
+:root {
+  --bg: #f6f3ec; --ink: #121a14; --muted: #5c645d;
+  --mint: #e3edd9; --sand: #efe6d3; --dark: #14211a;
+  --cta: #1f9d55; --cta-h: #1a8a4a; --hl: #e6f24c;
+  --r: 28px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, system-ui, sans-serif; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; }
+.big { font-family: Cond, "Arial Narrow", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; text-align: center; }
+.col { max-width: 760px; margin: 0 auto; padding: 0 24px; text-align: center; }
+.card { max-width: 1180px; margin: 0 auto 28px; border-radius: var(--r); padding: 88px 24px; position: relative; overflow: hidden; }
+.mint { background: var(--mint); }
+.sand { background: var(--sand); }
+.dark { background: var(--dark); color: #f3f0e6; }
+.tag { display: inline-block; background: var(--hl); color: var(--ink); font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 6px; margin-bottom: 22px; }
+.lead { font-size: 19px; max-width: 34em; margin: 22px auto 0; }
+.lead b { font-weight: 700; }
+.dark .lead { color: #d6d3c8; }
+.cta { display: inline-block; background: var(--cta); color: #fff; font: 800 20px/1 Cond, sans-serif; text-transform: uppercase; letter-spacing: .02em; padding: 20px 38px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgba(31,157,85,.7); }
+.trust { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.trust::before { content: "✓"; width: 18px; height: 18px; border-radius: 50%; background: var(--cta); color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 800; }
+.dark .trust { color: #b9b6aa; }
+.fill { display: inline-block; border: 1.5px dashed #c49a1c; background: rgba(230,242,76,.3); color: #6b520a; font: 600 .82em ui-monospace, Consolas, monospace; padding: 1px 7px; border-radius: 5px; }
+.dark .fill { color: #efe38c; background: rgba(230,242,76,.1); }
+.pin { position: absolute; top: 18px; left: 18px; background: #ff5c39; color: #fff; font: 600 11px ui-monospace, Consolas, monospace; padding: 3px 8px; border-radius: 4px; }
+
+/* hlavička */
+.head { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; }
+.logo { font: 800 26px/0.9 Cond, sans-serif; text-transform: uppercase; }
+.logo small { display: block; font: 600 10px Inter; letter-spacing: .14em; color: var(--muted); margin-top: 3px; }
+.head .cta { font-size: 15px; padding: 12px 20px; box-shadow: none; }
+
+/* hero */
+.hero h1 { font-size: 112px; }
+.hero h1 span { color: var(--cta); }
+.hero-photo { width: 520px; height: 540px; margin: 40px auto 36px; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+.hero-photo img { object-position: 62% 20%; }
+
+/* recenze */
+.h2 { font-size: 76px; }
+.revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1040px; margin: 44px auto 0; text-align: left; }
+.rev { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.3); }
+.rev .who { display: flex; gap: 10px; align-items: center; font-size: 14px; margin-bottom: 10px; }
+.rev .av { width: 36px; height: 36px; border-radius: 50%; background: #e2ddd0; }
+.rev .stars { color: #f2b01e; letter-spacing: 2px; font-size: 15px; }
+.rev .txt { min-height: 96px; }
+
+/* osobní věta + bubliny */
+.wide-photo { max-width: 760px; height: 460px; margin: 0 auto 34px; border-radius: 22px; overflow: hidden; }
+.wide-photo img { object-position: 30% 35%; }
+.quote { font-size: 64px; }
+.pills { display: grid; gap: 12px; max-width: 620px; margin: 34px auto 0; }
+.pill { background: #e24d36; color: #fff; border-radius: 12px; padding: 14px 18px; font-size: 17px; text-align: left; display: flex; gap: 12px; align-items: center; }
+.pill b { font-weight: 800; }
+
+/* co se naučíte */
+.learn-photo { width: 420px; height: 420px; margin: 36px auto; border-radius: 50%; overflow: hidden; border: 6px solid #2a3a30; }
+.learn-photo img { object-position: 45% 30%; }
+.items { display: grid; gap: 10px; max-width: 560px; margin: 0 auto 40px; }
+.item { background: #f3e8e0; color: var(--ink); border-radius: 10px; padding: 12px 16px; text-align: left; display: flex; gap: 12px; align-items: center; font-size: 16px; }
+.item b { font-weight: 800; }
+
+/* koláž */
+.collage { position: relative; height: 560px; max-width: 900px; margin: 46px auto 30px; }
+.pol { position: absolute; background: #fff; padding: 10px 10px 38px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.4); border-radius: 4px; }
+.pol img { border-radius: 2px; }
+.pol span { position: absolute; left: 12px; right: 12px; bottom: 9px; font: 700 13px Inter; color: var(--ink); text-align: left; }
+.facts { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 24px 0 40px; }
+.fact { background: #fff; border-radius: 999px; padding: 9px 16px; font-size: 15px; }
+.fact b { font-weight: 800; }
+
+/* garance */
+.guar { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; max-width: 1180px; }
+.guar .txt { padding: 80px 64px; background: linear-gradient(135deg, #f4f7c6, #e3edd9); }
+.guar .txt .big { text-align: left; font-size: 72px; }
+.guar .ph { min-height: 520px; }
+.guar .ph img { object-position: 50% 20%; }
+.seal { position: absolute; right: 30px; top: 30px; width: 120px; height: 120px; border-radius: 50%; background: var(--ink); color: var(--hl); display: grid; place-items: center; text-align: center; font: 800 20px/1 Cond, sans-serif; text-transform: uppercase; transform: rotate(10deg); }
+
+/* nabídka */
+.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 760px; margin: 40px auto 34px; }
+.offer { background: #fff; border-radius: 20px; padding: 30px 24px; text-align: center; border: 3px solid transparent; }
+.offer.best { border-color: var(--cta); position: relative; }
+.offer.best::before { content: "Doporučujeme"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--cta); color: #fff; font: 700 13px Inter; padding: 4px 12px; border-radius: 999px; }
+.offer h3 { font: 800 34px/1 Cond, sans-serif; text-transform: uppercase; margin-bottom: 10px; }
+.offer .price { font: 800 46px/1 Cond, sans-serif; margin: 12px 0 6px; }
+
+/* objednávka */
+.call { display: block; max-width: 460px; margin: 30px auto 0; background: var(--cta); color: #fff; border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 16px 34px -14px rgba(31,157,85,.7); }
+.call b { display: block; font: 800 26px/1 Cond, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.call span { display: block; font: 800 48px/1.1 Cond, sans-serif; margin-top: 6px; }
+.or { margin: 26px auto 12px; color: var(--muted); font-size: 15px; }
+.form { display: grid; gap: 10px; max-width: 420px; margin: 0 auto; }
+.form .f { background: #fff; border: 1.5px solid #d6d0c2; border-radius: 10px; padding: 14px 16px; text-align: left; color: #8a8f88; }
+.form .cta { width: 100%; margin-top: 4px; }
+.pointing { width: 260px; height: 300px; margin: 44px auto 0; border-radius: 22px 22px 0 0; overflow: hidden; }
+.pointing img { object-position: 50% 20%; }
+
+/* FAQ */
+.faq { max-width: 620px; margin: 40px auto 0; text-align: left; }
+.faq div { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.14); font-weight: 600; }
+.faq div::after { content: "+"; font-size: 22px; line-height: 1; color: var(--hl); }
+.foot { max-width: 1180px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+
+/* náhled mobilu */
+.mobile { max-width: 1180px; margin: 60px auto; padding: 0 24px; }
+.mobile h2 { font: 700 18px Inter; margin-bottom: 4px; }
+.phones { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 20px; }
+.phone { width: 300px; height: 620px; border: 10px solid #111; border-radius: 38px; overflow: hidden; background: var(--bg); position: relative; flex: none; }
+.phone .in { padding: 14px; }
+.phone .card { padding: 30px 14px; border-radius: 20px; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="logo">Martin Konečný<small>Golfový trenér PGA</small></div>
+  <a class="cta">Domluvit lekci</a>
+</header>
+
+<!-- HERO -->
+<section class="card mint hero">
+  <span class="pin">1 · HERO</span>
+  <div class="col">
+    <span class="tag">Individuální lekce golfu v Golf Club Praha</span>
+    <h1 class="big">Po první lekci víte, <span>na čem pracovat</span></h1>
+    <p class="lead">Naučím vás golf tak, jak se hraje na tour. Jako caddy jsem rozhodoval rány na <b>LPGA</b> a dnes stejnou zkušenost dávám <b>začátečníkům i hráčům, kterým stojí skóre.</b></p>
+    <div class="hero-photo"><img src="../assets/photos/martin-indian-open-2017.jpg" alt="Martin Konečný jako caddy na turnaji Hero Women's Indian Open 2017"></div>
+    <a class="cta">Chci první lekci</a>
+    <div class="trust">Lekce i pro úplné začátečníky · platíte až na místě</div>
+  </div>
+</section>
+
+<!-- RECENZE -->
+<section class="card">
+  <span class="pin">2 · ŽÁCI</span>
+  <div class="col">
+    <span class="tag">Hodnocení <span class="fill">[DOPLNIT] ★ na Google</span></span>
+    <h2 class="big h2">Tohle říkají lidé, kteří s Martinem trénují</h2>
+  </div>
+  <div class="revs">
+    <div class="rev"><div class="who"><span class="av"></span><span><b>Jméno žáka</b><br><span class="stars">★★★★★</span></span></div><div class="txt"><span class="fill">Skutečná recenze z Google [DOPLNIT]</span></div></div>
+    <div class="rev"><div class="who"><span class="av"></span><span><b>Jméno žáka</b><br><span class="stars">★★★★★</span></span></div><div class="txt"><span class="fill">Skutečná recenze z Google [DOPLNIT]</span></div></div>
+    <div class="rev"><div class="who"><span class="av"></span><span><b>Jméno žáka</b><br><span class="stars">★★★★★</span></span></div><div class="txt"><span class="fill">Skutečná recenze z Google [DOPLNIT]</span></div></div>
+  </div>
+</section>
+
+<!-- PROBLÉM -->
+<section class="card">
+  <span class="pin">3 · PROBLÉM</span>
+  <div class="col">
+    <div class="wide-photo"><img src="../assets/photos/martin-yardage-tour.jpg" alt="Martin Konečný jako caddy s yardage knihou vedle hráče, který drží hůl" style="object-position:30% 30%"></div>
+    <h2 class="big quote">Na tour jsem viděl, že rány neztrácí jen švih. Ztrácí je i rozhodnutí.</h2>
+    <div class="pills">
+      <div class="pill">⛳ Víte, kolik ran ztratíte <b>špatnou volbou hole</b>?</div>
+      <div class="pill">🏌️ A kolik hodin na drivingu strávíte <b>bez plánu</b>?</div>
+      <div class="pill">📱 Video na YouTube ani AI <b>nevidí, jak hrajete vy</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CO SE NAUČÍTE -->
+<section class="card dark">
+  <span class="pin">4 · CO SE NAUČÍTE</span>
+  <div class="col">
+    <span class="tag">Z tour na vaše hřiště</span>
+    <h2 class="big h2">Přestanete trénovat naslepo</h2>
+    <p class="lead">Na lekci zjistím, co od golfu chcete, podívám se, jak hrajete, a najdeme <b style="color:#fff">jednu věc, která vám teď bere nejvíc ran.</b></p>
+    <div class="learn-photo"><img src="../assets/photos/martin-na-bagu.jpg" alt="Martin Konečný s bagem na turnaji"></div>
+    <div class="items">
+      <div class="item">🎯 Zjistíte, <b>co trénovat jako první</b></div>
+      <div class="item">🏌️ Zpevníte <b>švih a krátkou hru</b> kolem greenu</div>
+      <div class="item">🧠 Naučíte se <b>rozhodovat na hřišti</b> jako na tour</div>
+      <div class="item">📋 Odcházíte s <b>plánem, co trénovat sami</b></div>
+    </div>
+    <a class="cta">Chci trénovat s plánem</a>
+    <div class="trust">Lekce i pro úplné začátečníky</div>
+  </div>
+</section>
+
+<!-- OD KOHO -->
+<section class="card sand">
+  <span class="pin">5 · OD KOHO SE UČÍTE</span>
+  <div class="col">
+    <span class="tag">Martin Konečný</span>
+    <h2 class="big h2">Roky na tour. Teď trénuji vás.</h2>
+    <p class="lead">Tři roky jsem byl caddy <b>Kláry Spilkové</b>, včetně jejího přechodu na LPGA. Dvě sezóny jsem nosil bag <b>Sandře Gal</b> na LPGA Tour. Dnes jsem trenér PGA v Golf Club Praha.</p>
+  </div>
+  <div class="collage">
+    <div class="pol" style="left:2%;top:40px;width:270px;height:330px;transform:rotate(-6deg)"><img src="../assets/photos/martin-sandra-gal-lpga.jpg" alt="" style="object-position:40% 25%"><span>LPGA · se Sandrou Gal</span></div>
+    <div class="pol" style="left:30%;top:0;width:360px;height:300px;transform:rotate(3deg);z-index:2"><img src="../assets/photos/martin-klara-spilkova-yardage.jpg" alt="" style="object-position:30% 35%"><span>Na bagu Kláry Spilkové</span></div>
+    <div class="pol" style="right:2%;top:60px;width:250px;height:320px;transform:rotate(7deg)"><img src="../assets/photos/martin-womens-open.jpg" alt="" style="object-position:65% 30%"><span>Women's Open</span></div>
+    <div class="pol" style="left:20%;top:290px;width:300px;height:240px;transform:rotate(-3deg);z-index:3"><img src="../assets/photos/martin-klara-spilkova-usga.jpg" alt="" style="object-position:50% 30%"><span>USGA · s Klárou Spilkovou</span></div>
+    <div class="pol" style="left:52%;top:300px;width:280px;height:230px;transform:rotate(4deg);z-index:3"><img src="../assets/photos/martin-na-bagu.jpg" alt="" style="object-position:45% 40%"><span>S bagem na rameni</span></div>
+  </div>
+  <div class="col">
+    <div class="facts">
+      <span class="fact"><b>20+ let</b> v golfu</span>
+      <span class="fact"><b>10+ let</b> na profesionálních tour</span>
+      <span class="fact">Trenér <b>PGA</b></span>
+    </div>
+    <a class="cta">Chci trénovat s Martinem</a>
+  </div>
+</section>
+
+<!-- GARANCE -->
+<section class="card guar">
+  <span class="pin">6 · GARANCE · ROZHODNUTÍ MARTINA</span>
+  <div class="txt">
+    <h2 class="big">100% garance první lekce</h2>
+    <p class="lead" style="margin-left:0">Vím, že s lekcí budete spokojení. Ale kdyby vám první lekce nic nedala, řekněte mi to na konci a <b>nic neplatíte.</b> Bez vysvětlování.</p>
+    <p style="font:800 28px Cond,sans-serif;text-transform:uppercase;margin-top:24px">Martin Konečný</p>
+  </div>
+  <div class="ph"><img src="../assets/photos/martin-portret.jpg" alt=""></div>
+  <div class="seal">Garance<br>první<br>lekce</div>
+</section>
+
+<!-- NABÍDKA -->
+<section class="card mint">
+  <span class="pin">7 · NABÍDKA</span>
+  <div class="col">
+    <span class="tag">Individuální lekce · Golf Club Praha</span>
+    <h2 class="big h2">Vyberte si, jak začít</h2>
+  </div>
+  <div class="offers">
+    <div class="offer"><h3>První lekce</h3><p style="color:var(--muted);margin:0">Poznejte Martina a odejděte s plánem</p><div class="price"><span class="fill">[X] Kč</span></div><p style="font-size:14px;color:var(--muted)"><span class="fill">délka [DOPLNIT]</span></p></div>
+    <div class="offer best"><h3>Balíček lekcí</h3><p style="color:var(--muted);margin:0">Pro ty, kdo se chtějí zlepšovat</p><div class="price"><span class="fill">[X] Kč</span></div><p style="font-size:14px;color:var(--muted)"><span class="fill">[N] lekcí · [X] Kč za lekci</span></p></div>
+  </div>
+  <div class="col">
+    <a class="cta">Domluvit první lekci</a>
+    <div class="trust">100% garance první lekce · platíte až na místě</div>
+  </div>
+</section>
+
+<!-- OBJEDNÁVKA -->
+<section class="card sand">
+  <span class="pin">8 · DOMLUVIT LEKCI</span>
+  <div class="col">
+    <span class="tag">Termín domluvíme po telefonu</span>
+    <h2 class="big h2">Domluvte si lekci</h2>
+    <p class="lead">Zavolejte mi a společně najdeme termín i zaměření lekce.</p>
+    <a class="call"><b>Zavolat Martinovi</b><span>+420 608 938 685</span></a>
+    <p class="or">nebo nechte číslo a ozvu se vám <span class="fill">jen s funkčním příjmem poptávek</span></p>
+    <div class="form">
+      <div class="f">Jméno</div>
+      <div class="f">Telefon</div>
+      <div class="f">Na čem chcete zapracovat? (nepovinné)</div>
+      <a class="cta">Chci, abyste mi zavolal</a>
+    </div>
+    <div class="pointing"><img src="../assets/photos/martin-turnaj-portret.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="card dark">
+  <span class="pin">9 · FAQ</span>
+  <div class="col">
+    <h2 class="big h2">Na tohle se mě ptáte</h2>
+  </div>
+  <div class="faq">
+    <div>Jsem úplný začátečník. Zvládnu to?</div>
+    <div>Proč platit trenéra, když je na YouTube spousta videí?</div>
+    <div>Kolik lekce stojí a jak dlouho trvá?</div>
+    <div>Potřebuju vlastní hole?</div>
+    <div>Kde přesně v Golf Club Praha lekce probíhá?</div>
+    <div>Hraju roky. Pomůžete i mně?</div>
+    <div>Co když mi lekce nesedne?</div>
+  </div>
+</section>
+
+<footer class="foot"><span>Martin Konečný · golfový trenér PGA · Golf Club Praha · <span class="fill">IČO</span></span><span>+420 608 938 685 · Instagram</span></footer>
+
+<!-- mobil -->
+<section class="mobile">
+  <h2>Náhled na mobilu</h2>
+  <p style="color:var(--muted);margin:0">Stejný jeden sloupec, karty přes celou šířku, tlačítko vždy pod obsahem karty.</p>
+  <div class="phones">
+    <div class="phone"><div class="in">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="logo" style="font-size:18px">Martin Konečný</div><a class="cta" style="font-size:12px;padding:8px 12px;box-shadow:none">Lekce</a></div>
+      <div class="card mint" style="text-align:center">
+        <span class="tag" style="font-size:11px">Lekce golfu v Golf Club Praha</span>
+        <h1 class="big" style="font-size:46px">Po první lekci víte, <span style="color:var(--cta)">na čem pracovat</span></h1>
+        <div style="width:210px;height:220px;margin:18px auto;border-radius:14px;overflow:hidden"><img src="../assets/photos/martin-indian-open-2017.jpg" alt="" style="object-position:62% 20%"></div>
+        <a class="cta" style="font-size:16px;padding:14px 22px">Chci první lekci</a>
+        <div class="trust" style="font-size:11px">I pro úplné začátečníky</div>
+      </div>
+    </div></div>
+    <div class="phone"><div class="in">
+      <div class="card" style="text-align:center;padding-top:10px">
+        <h2 class="big" style="font-size:38px;margin-bottom:12px">Na tour jsem viděl, že rány neztrácí jen švih.</h2>
+        <div class="pill" style="font-size:13px;margin-bottom:8px">⛳ Kolik ran ztratíte <b>špatnou volbou hole</b>?</div>
+        <div class="pill" style="font-size:13px">🏌️ Kolik hodin strávíte na drivingu <b>bez plánu</b>?</div>
+      </div>
+      <div class="card dark" style="text-align:center">
+        <h2 class="big" style="font-size:36px">Přestanete trénovat naslepo</h2>
+        <div style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:14px auto"><img src="../assets/photos/martin-na-bagu.jpg" alt="" style="object-position:45% 30%"></div>
+      </div>
+    </div></div>
+    <div class="phone"><div class="in">
+      <div class="card sand" style="text-align:center">
+        <h2 class="big" style="font-size:44px">Domluvte si lekci</h2>
+        <a class="call" style="padding:16px;margin-top:16px"><b style="font-size:18px">Zavolat Martinovi</b><span style="font-size:32px">+420 608 938 685</span></a>
+        <div class="form" style="margin-top:16px"><div class="f" style="padding:10px">Jméno</div><div class="f" style="padding:10px">Telefon</div><a class="cta" style="font-size:15px;padding:13px">Chci, abyste mi zavolal</a></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+</body>
+</html>
